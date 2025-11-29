@@ -1,14 +1,32 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+    // задание 1
+    val quest1 = Quest("исследовать лес", "найти древний артефакт в лесу", QuestType.EXPLORE)
+    val quest2 = Quest("убить дракона", "победить дракона в горах", QuestType.COMBAT)
+    val quest3 = Quest("доставить посылку", "доставить посылку в соседний город", QuestType.DELIVERY)
+    val quest4 = Quest("исследовать пещеру", "исследовать загадочную пещеру", QuestType.EXPLORE)
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
+    val quests = listOf(quest1, quest2, quest3, quest4)
+
+    for (quest in quests) {
+        quest.describe()
+        quest.printInfo()
+        println()
     }
+
+    fun printExploreQuests(quests: List<Quest>) {
+        println("квесты типа EXPLORE:")
+        for (quest in quests) {
+            if (quest.type == QuestType.EXPLORE) {
+                println("- ${quest.title}")
+            }
+        }
+    }
+    printExploreQuests(quests)
+
+    // задание 2
+    val trader = Trader()
+
+    trader.addQuest(Quest("исследовать лес", "найти древний артефакт в лесу", QuestType.EXPLORE))
+    trader.addQuest(Quest("убить дракона", "победить дракона в горах", QuestType.COMBAT))
+    trader.start()
 }
